@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chúc mừng 20/10 cho chị Hương</title>
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      background:linear-gradient(135deg,#fff9fb,#ffe4f2);
+      overflow:hidden;
+      font-family:'Segoe UI',sans-serif;
+    }
+
+    h1{
+      font-size:36px;
+      background:linear-gradient(90deg,#ff8fa3,#ffb6c1,#ffa6c9,#ff80ab);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:hue 6s linear infinite;
+    }
+
+    @keyframes hue{
+      0%{filter:hue-rotate(0deg);}
+      100%{filter:hue-rotate(360deg);}
+    }
+
+    .sub-msg{
+      margin-top:10px;
+      font-size:18px;
+      color:#d63384;
+      text-align:center;
+      line-height:1.6;
+    }
+
+    .scene{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+
+    .float{
+      position:absolute;
+      left:50%;
+      top:110%;
+      font-size:28px;
+      animation:rise linear forwards;
+      opacity:0;
+    }
+
+    @keyframes rise{
+      0%{transform:translate3d(var(--x,0),0,0) scale(0.8);opacity:0}
+      10%{opacity:1}
+      100%{transform:translate3d(calc(var(--x,0)), -140vh, 0) scale(1);opacity:0}
+    }
+  </style>
+</head>
+<body>
+  <h1>Em chúc chị Hương 20/10 thật vui vẻ nhé 💐</h1>
+  <div class="sub-msg">
+    Chúc chị luôn xinh đẹp, hạnh phúc và rạng rỡ như những bông hoa.<br>
+    Mong chị luôn cười thật tươi và gặp nhiều may mắn trong cuộc sống! 🌸💖
+  </div>
+  <div class="scene"></div>
+
+  <script>
+    const scene=document.querySelector('.scene');
+    const emojis=['🎈','✨','🌸','🎊','💖','🌷','🎉','💐','🌺','🌹'];
+    function rand(min,max){return Math.random()*(max-min)+min;}
+
+    function spawn(){
+      const el=document.createElement('div');
+      el.className='float';
+      el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      el.style.left=rand(0,100)+'%';
+      el.style.setProperty('--x',rand(-20,20)+'vw');
+      el.style.animationDuration=rand(5,10)+'s';
+      el.style.fontSize=rand(20,40)+'px';
+      scene.appendChild(el);
+      el.addEventListener('animationend',()=>el.remove());
+    }
+
+    setInterval(spawn,300);
+    for(let i=0;i<10;i++)spawn();
+  </script>
+</body>
+</html>
